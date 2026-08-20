@@ -6,10 +6,11 @@ import org.springframework.stereotype.Repository;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 @Repository
 public class ProductDao {
-    private static final String URL = "jdbc:postgresql://localhost:5432/stock_db";
+    private static final String URL = "jdbc:postgresql://localhost:5432/stock_management";
     private static final String USER = System.getenv("DB_USER");
     private static final String PASSWORD = System.getenv("DB_PASSWORD");
 
