@@ -16,8 +16,8 @@ import java.util.List;
 public class StockMovementDao {
 
     private final String url = "jdbc:postgresql://localhost:5432/stock_management";
-    private final String username = "postgres";
-    private final String password = "police";
+    private final String username = System.getenv("DB_USER");
+    private final String password = System.getenv("DB_PASSWORD");
 
     private Connection getConnection() throws Exception {
         return DriverManager.getConnection(url, username, password);
