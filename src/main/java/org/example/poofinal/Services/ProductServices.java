@@ -1,6 +1,7 @@
 package org.example.poofinal.Services;
 
 import org.example.poofinal.Dao.ProductDao;
+import org.example.poofinal.Dao.StockMovementDao;
 import org.example.poofinal.Models.Product;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -35,8 +36,8 @@ public class ProductServices {
         return productDao.createProduct(product);
     }
 
-    public int getCurrentStock(String productId) {
+    public int getCurrentStock(String productId) throws Exception {
         getProductById(productId);
-        return stockMovementDao.computeStockForProduct(productId);
+        return stockMovementDao.getStock(productId);
     }
 }
